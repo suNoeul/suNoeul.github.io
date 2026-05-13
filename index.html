@@ -5,87 +5,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Soonho Kim is an integrated M.S./Ph.D. student at Seoul National University, working on 3D and 4D reconstruction."
+      content="Soonho Kim is an integrated M.S./Ph.D. student at Seoul National University, working on geometric computer vision and 3D/4D reconstruction."
     >
     <title>Soonho Kim</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <main>
-      <header class="intro">
-        <div>
+    <main class="page">
+      <section class="intro" aria-label="Introduction">
+        <div class="intro-text">
           <h1>Soonho Kim</h1>
-          <p class="subtitle">
-            Integrated M.S./Ph.D. student, Seoul National University
+          <p>
+            I am an integrated M.S./Ph.D. student in Artificial Intelligence at
+            <a href="https://gsai.snu.ac.kr/en/">Seoul National University</a>,
+            advised by Professor <a href="https://jaesik.info/">Jaesik Park</a>
+            in <a href="https://jaesik.info/lab">VGI Lab</a>.
           </p>
+          <p>
+            My research interests lie in geometric computer vision and graphics,
+            with a focus on dynamic scene reconstruction and 3D/4D Gaussian
+            Splatting.
+          </p>
+          <nav class="links" aria-label="Primary links">
+            <a href="mailto:rlatnsgh0708@snu.ac.kr">Email</a>
+            <span>/</span>
+            <a href="assets/cv/soonho_kim_cv.pdf">CV</a>
+            <span>/</span>
+            <a href="https://scholar.google.com/citations?user=mGvQlRkAAAAJ">Scholar</a>
+            <span>/</span>
+            <a href="https://github.com/suNoeul">GitHub</a>
+            <span>/</span>
+            <a href="https://www.linkedin.com/in/soonho-kim/">LinkedIn</a>
+          </nav>
         </div>
-        <nav aria-label="Primary links">
-          <a href="mailto:rlatnsgh0708@snu.ac.kr">Email</a>
-          <a href="Soonho_KIM_CV.pdf">CV</a>
-          <a href="https://github.com/suNoeul">GitHub</a>
-          <a href="https://jaesik.info/lab">VGI Lab</a>
-        </nav>
-      </header>
-
-      <section class="section">
-        <p>
-          I am a first-semester integrated M.S./Ph.D. student at
-          <a href="https://ipai.snu.ac.kr/">IPAI, Seoul National University</a>,
-          working with Prof.
-          <a href="https://jaesik.info/">Jaesik Park</a> in
-          <a href="https://jaesik.info/lab">VGI Lab</a>.
-        </p>
-        <p>
-          My research interests are in geometric computer vision, dynamic scene
-          reconstruction, and 3D/4D Gaussian Splatting.
-        </p>
+        <div class="profile">
+          <a href="assets/figures/profile-official.jpeg">
+            <img
+              src="assets/figures/profile-official.jpeg"
+              alt="Profile photo of Soonho Kim"
+            >
+          </a>
+        </div>
       </section>
 
-      <section class="section">
-        <h2>Research</h2>
-        <article class="paper">
-          <div class="paper-title">
-            <a href="https://arxiv.org/abs/2605.03337">
+      <section class="section" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research</h2>
+        <article class="research-item">
+          <div class="research-thumb" aria-hidden="true">
+            <span>4D GS</span>
+          </div>
+          <div class="research-content">
+            <a class="paper-title" href="https://arxiv.org/abs/2605.03337">
               FreeTimeGS++: Secrets of Dynamic Gaussian Splatting and Their Principles
             </a>
+            <p class="authors">
+              Lucas Yunkyu Lee*, <strong>Soonho Kim*</strong>, Youngwook Kim,
+              Sangmin Kim, Jaesik Park
+            </p>
+            <p class="venue"><em>arXiv</em>, 2026</p>
+            <p class="paper-links">
+              <a href="https://arxiv.org/abs/2605.03337">paper</a>
+            </p>
+            <p class="paper-description">
+              A study of hidden factors in 4D Gaussian Splatting, with a
+              principled method for stable dynamic scene reconstruction.
+            </p>
           </div>
-          <div class="authors">
-            Lucas Yunkyu Lee*, <strong>Soonho Kim*</strong>, Youngwook Kim,
-            Sangmin Kim, Jaesik Park
-          </div>
-          <div class="venue">arXiv, 2026</div>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2605.03337">arXiv</a>
-          </div>
-          <p>
-            A study of hidden factors in 4D Gaussian Splatting, with a
-            principled method for stable dynamic scene reconstruction.
-          </p>
         </article>
-        <p class="note">* Equal contribution.</p>
       </section>
 
-      <section class="section">
-        <h2>Education</h2>
-        <div class="entry">
-          <div>
-            <strong>Seoul National University</strong>
-            <span>Integrated M.S./Ph.D. student, IPAI</span>
-          </div>
-          <time>2026 Spring - Present</time>
+      <section class="section" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div class="education-list">
+          <p>
+            <strong>Seoul National University</strong>, Integrated M.S./Ph.D. in
+            Artificial Intelligence, 2026 - Present
+          </p>
+          <p>
+            <strong>POSTECH</strong>, B.S. in Computer Science and Engineering,
+            2020 - 2026
+          </p>
         </div>
-        <div class="entry">
-          <div>
-            <strong>B.S. in Computer Science</strong>
-            <span>Undergraduate degree completed</span>
+      </section>
+
+      <section class="section" aria-labelledby="personal-heading">
+        <h2 id="personal-heading">Personal</h2>
+        <div class="personal-content">
+          <p>
+            Outside research, I enjoy taking photos and playing drums. I share
+            some of my photos on
+            <a href="https://www.instagram.com/su.noeul/">Instagram</a>.
+          </p>
+          <div class="photo-grid" aria-label="Personal photos">
+            <a href="assets/figures/profile-casual-01.jpeg" class="photo-card">
+              <img
+                class="photo-01"
+                src="assets/figures/profile-casual-01.jpeg"
+                alt="Soonho taking a photo in New York"
+              >
+            </a>
+            <a href="assets/figures/profile-casual-02.jpeg" class="photo-card">
+              <img
+                class="photo-02"
+                src="assets/figures/profile-casual-02.jpeg"
+                alt="Soonho taking a photo by the sea"
+              >
+            </a>
+            <a href="assets/figures/profile-casual-03.jpeg" class="photo-card">
+              <img
+                class="photo-03"
+                src="assets/figures/profile-casual-03.jpeg"
+                alt="Soonho taking a photo near the river at sunset"
+              >
+            </a>
+            <a href="assets/figures/profile-casual-04.jpeg" class="photo-card">
+              <img
+                class="photo-04"
+                src="assets/figures/profile-casual-04.jpeg"
+                alt="Soonho playing drums"
+              >
+            </a>
           </div>
         </div>
       </section>
 
       <footer>
         <p>
-          Website style adapted from
-          <a href="https://jonbarron.info/">Jon Barron's academic homepage</a>.
+          Website's source code is referenced from 
+          <a href="https://jonbarron.info/">Jon Barron's</a>.
         </p>
       </footer>
     </main>

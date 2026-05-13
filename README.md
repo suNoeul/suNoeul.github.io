@@ -9,12 +9,33 @@ GitHub Pages로 배포하는 개인 academic homepage입니다.
 - 디자인은 Jon Barron의 academic homepage처럼 단순하고 단정한 텍스트 중심 스타일을 참고합니다.
 - 복잡한 프레임워크 없이 `index.html`, `style.css`만으로 관리합니다.
 - 논문, CV, GitHub, 이메일, 연구실 링크를 가장 먼저 보여줍니다.
-- CV 파일은 현재 `Soonho_KIM_CV.pdf`를 연결해두었지만, 학부 졸업 시점 기준이라면 추후 업데이트가 필요합니다.
+- 홈페이지는 `assets/cv/soonho_kim_cv.pdf`를 최신 CV로 연결합니다.
+
+## 폴더 구조
+
+```text
+.
+├── assets/
+│   ├── cv/              # 홈페이지가 직접 링크하는 최신 CV PDF
+│   └── figures/         # 논문 썸네일, 프로필 이미지, 프로젝트 이미지
+├── cv/                  # CV 원본 소스와 로컬 빌드 산출물
+├── scripts/             # 로컬 관리 스크립트
+├── index.html
+└── style.css
+```
+
+CV는 `cv/soonho_kim_cv.tex`를 원본으로 관리하고, 로컬에서 PDF를 구워 `assets/cv/soonho_kim_cv.pdf`로 복사합니다.
+
+```bash
+scripts/build-cv.sh
+```
+
+현재 스크립트는 `latexmk`가 필요합니다. 로컬에 TeX 배포판을 설치한 뒤 실행하면 됩니다.
 
 ## 로컬 확인
 
 ```bash
-cd /workspace/suNoeul
+cd /Users/snow/Workspace/personal/suNoeul.github.io
 python3 -m http.server 8000
 ```
 
