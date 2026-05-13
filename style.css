@@ -48,6 +48,7 @@ p {
   display: grid;
   grid-template-columns: 63% 37%;
   align-items: center;
+  padding-top: 34px;
 }
 
 .intro-text {
@@ -81,11 +82,12 @@ h1 {
 .profile img {
   display: block;
   width: 100%;
-  max-width: 100%;
+  max-width: 80%;
+  margin: 0 auto;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 20%;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: center 22%;
 }
 
 .section {
