@@ -105,27 +105,19 @@ h2 {
 
 .research-item {
   display: grid;
-  grid-template-columns: 20% 80%;
+  grid-template-columns: 36% 64%;
   align-items: center;
   border-spacing: 0 10px;
 }
 
 .research-thumb {
-  display: grid;
-  width: 160px;
-  height: 160px;
-  max-width: calc(100% - 32px);
   margin: 16px;
-  place-items: center;
-  overflow: hidden;
-  color: #1d3f5f;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(23, 114, 208, 0.28), transparent 34%),
-    linear-gradient(135deg, #f8fbff 0%, #e8eef6 100%);
-  border: 1px solid var(--thumb-border);
-  border-radius: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+}
+
+.research-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .research-content {
@@ -142,12 +134,46 @@ h2 {
   margin-bottom: 0.2em;
 }
 
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.paper-button {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid var(--link);
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+
+a.paper-button:focus,
+a.paper-button:hover {
+  color: #fff;
+  background: var(--link);
+}
+
+.paper-button.is-disabled {
+  color: #9aa3ad;
+  border-color: var(--thumb-border);
+  cursor: default;
+}
+
 .paper-description {
   margin-top: 1em;
 }
 
 .research-content p:last-child {
   margin-bottom: 0;
+}
+
+.research-note {
+  margin: 6px 0 0;
+  padding: 0 16px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .education-list {
@@ -252,10 +278,22 @@ footer p {
     grid-template-columns: 1fr;
   }
 
+  .research-item {
+    padding-top: 16px;
+  }
+
+  .research-item + .research-item {
+    margin-top: 12px;
+  }
+
   .research-thumb {
-    width: 160px;
-    max-width: 160px;
+    max-width: 320px;
     margin: 0 0 12px;
+  }
+
+  .research-note {
+    margin-top: 14px;
+    padding: 0;
   }
 
   .research-content,
