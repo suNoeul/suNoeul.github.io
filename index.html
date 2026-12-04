@@ -8,6 +8,19 @@
       content="Soonho Kim is an integrated M.S./Ph.D. student at Seoul National University, working on geometric computer vision and 3D/4D reconstruction."
     >
     <title>Soonho Kim</title>
+    <link rel="canonical" href="https://sunoeul.github.io/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Soonho Kim">
+    <meta
+      property="og:description"
+      content="Integrated M.S./Ph.D. student at Seoul National University, working on geometric computer vision and 3D/4D reconstruction."
+    >
+    <meta property="og:url" content="https://sunoeul.github.io/">
+    <meta property="og:image" content="https://sunoeul.github.io/assets/figures/profile-official.jpeg">
+    <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -51,20 +64,55 @@
       <section class="section" aria-labelledby="research-heading">
         <h2 id="research-heading">Research</h2>
         <article class="research-item">
-          <div class="research-thumb" aria-hidden="true">
-            <span>4D GS</span>
+          <div class="research-thumb">
+            <img
+              src="assets/figures/frugalgs-thumb.png"
+              alt="Throughput and peak memory of Frugal-GS, CLM, and GPU-only 3DGS"
+            >
           </div>
           <div class="research-content">
-            <a class="paper-title" href="https://arxiv.org/abs/2605.03337">
+            <span class="paper-title">
+              Frugal-GS: Democratizing Large-Scale 3DGS Training via
+              Locality-Diversity Aware Image Reordering and Attribute-wise
+              Sparse Adam
+            </span>
+            <p class="authors">
+              Dawoon Jeong, Donghyun Lee, <strong>Soonho Kim</strong>,
+              Jaesik Park, Jae W. Lee, Hongil Yoon
+            </p>
+            <p class="venue"><em>AAAI</em>, 2027</p>
+            <p class="paper-links">
+              <span class="paper-button is-disabled" aria-disabled="true">Project</span>
+              <span class="paper-button is-disabled" aria-disabled="true">Paper</span>
+              <span class="paper-button is-disabled" aria-disabled="true">Code</span>
+            </p>
+            <p class="paper-description">
+              A framework that accelerates CPU-offloaded training of
+              large-scale 3DGS on a single consumer-grade GPU by reducing
+              CPU-GPU communication and optimizer overhead.
+            </p>
+          </div>
+        </article>
+        <article class="research-item">
+          <div class="research-thumb">
+            <img
+              src="assets/figures/freetimegspp-thumb.jpg"
+              alt="Gaussian motion in FreeTimeGS and FreeTimeGS++"
+            >
+          </div>
+          <div class="research-content">
+            <span class="paper-title">
               FreeTimeGS++: Secrets of Dynamic Gaussian Splatting and Their Principles
-            </a>
+            </span>
             <p class="authors">
               Lucas Yunkyu Lee*, <strong>Soonho Kim*</strong>, Youngwook Kim,
               Sangmin Kim, Jaesik Park
             </p>
             <p class="venue"><em>arXiv</em>, 2026</p>
             <p class="paper-links">
-              <a href="https://arxiv.org/abs/2605.03337">paper</a>
+              <a class="paper-button" href="https://yklcs.com/ftgspp">Project</a>
+              <a class="paper-button" href="https://arxiv.org/abs/2605.03337">Paper</a>
+              <span class="paper-button is-disabled" aria-disabled="true">Code</span>
             </p>
             <p class="paper-description">
               A study of hidden factors in 4D Gaussian Splatting, with a
@@ -72,6 +120,7 @@
             </p>
           </div>
         </article>
+        <p class="research-note">* Equal contribution</p>
       </section>
 
       <section class="section" aria-labelledby="education-heading">
@@ -100,28 +149,28 @@
             <a href="assets/figures/profile-casual-01.jpeg" class="photo-card">
               <img
                 class="photo-01"
-                src="assets/figures/profile-casual-01.jpeg"
+                src="assets/figures/thumbs/profile-casual-01.jpg"
                 alt="Soonho taking a photo in New York"
               >
             </a>
             <a href="assets/figures/profile-casual-02.jpeg" class="photo-card">
               <img
                 class="photo-02"
-                src="assets/figures/profile-casual-02.jpeg"
+                src="assets/figures/thumbs/profile-casual-02.jpg"
                 alt="Soonho taking a photo by the sea"
               >
             </a>
             <a href="assets/figures/profile-casual-03.jpeg" class="photo-card">
               <img
                 class="photo-03"
-                src="assets/figures/profile-casual-03.jpeg"
+                src="assets/figures/thumbs/profile-casual-03.jpg"
                 alt="Soonho taking a photo near the river at sunset"
               >
             </a>
             <a href="assets/figures/profile-casual-04.jpeg" class="photo-card">
               <img
                 class="photo-04"
-                src="assets/figures/profile-casual-04.jpeg"
+                src="assets/figures/thumbs/profile-casual-04.jpg"
                 alt="Soonho playing drums"
               >
             </a>
@@ -131,8 +180,8 @@
 
       <footer>
         <p>
-          Website's source code is referenced from 
-          <a href="https://jonbarron.info/">Jon Barron's</a>.
+          Design adapted from
+          <a href="https://jonbarron.info/">Jon Barron's website</a>.
         </p>
       </footer>
     </main>
