@@ -18,12 +18,16 @@ GitHub Pages로 배포하는 개인 academic homepage입니다.
 ├── assets/
 │   ├── cv/              # 홈페이지가 직접 링크하는 최신 CV PDF
 │   └── figures/         # 논문 썸네일, 프로필 이미지, 프로젝트 이미지
-│       └── thumbs/      # 사진 격자에 쓰는 축소본(짧은 변 800px, 메타데이터 없음)
+│       ├── thumbs/      # 사진 격자에 쓰는 축소본(짧은 변 800px, 메타데이터 없음)
+│       └── large/       # 사진을 눌렀을 때 뷰어에 뜨는 크기(긴 변 2000px, 메타데이터 없음)
 ├── cv/                  # CV 원본 소스와 로컬 빌드 산출물
 ├── scripts/             # 로컬 관리 스크립트
 ├── index.html
+├── lightbox.js          # 이미지를 눌렀을 때 뜨는 뷰어
 └── style.css
 ```
+
+사진을 추가하거나 바꾸면 `uv run --with pillow python scripts/make-photo-sizes.py`로 `thumbs/`와 `large/`를 다시 만듭니다.
 
 CV는 `cv/soonho_kim_cv.tex`를 원본으로 관리하고, 로컬에서 PDF를 구워 `assets/cv/soonho_kim_cv.pdf`로 복사합니다.
 
