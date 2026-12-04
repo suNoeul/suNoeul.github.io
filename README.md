@@ -20,6 +20,7 @@ GitHub Pages로 배포하는 개인 academic homepage입니다.
 │   └── figures/         # 논문 썸네일, 프로필 이미지, 프로젝트 이미지
 │       ├── thumbs/      # 사진 격자에 쓰는 축소본(짧은 변 800px, 메타데이터 없음)
 │       └── large/       # 사진을 눌렀을 때 뷰어에 뜨는 크기(긴 변 2000px, 메타데이터 없음)
+├── _originals/          # 원본 사진(git 제외, 이 컴퓨터에만 있음)
 ├── cv/                  # CV 원본 소스와 로컬 빌드 산출물
 ├── scripts/             # 로컬 관리 스크립트
 ├── index.html

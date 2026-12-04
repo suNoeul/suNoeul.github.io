@@ -1,6 +1,6 @@
 """Web copies of the personal photos: a grid size and a viewer size, in sRGB and without metadata.
 
-  assets/figures/profile-casual-*.jpeg   originals (not linked from the page)
+  _originals/profile-casual-*.jpeg       originals, kept on this machine only (ignored by git)
   assets/figures/thumbs/*.jpg            grid, short side 800 px
   assets/figures/large/*.jpg             viewer, long side 2000 px
 
@@ -25,7 +25,7 @@ def save(im, folder, name, scale, quality):
     return f"{folder}/{name}.jpg {small.width}x{small.height} {os.path.getsize(out) // 1024} KB"
 
 
-for path in sorted(glob.glob(os.path.join(FIG, "profile-casual-*.jpeg"))):
+for path in sorted(glob.glob(os.path.join(ROOT, "_originals", "profile-casual-*.jpeg"))):
     im = Image.open(path)
     icc = im.info.get("icc_profile")
     im = ImageOps.exif_transpose(im).convert("RGB")
