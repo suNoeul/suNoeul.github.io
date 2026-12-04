@@ -9,3 +9,6 @@ cv/build/
 *.log
 *.out
 *.synctex.gz
+
+# 원본 사진(촬영 위치 등 속성 포함): 이 컴퓨터에만 두고 올리지 않는다
+_originals/
