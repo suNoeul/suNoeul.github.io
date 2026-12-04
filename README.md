@@ -41,7 +41,7 @@ scripts/build-cv.sh
 ## 로컬 확인
 
 ```bash
-cd /Users/snow/Workspace/personal/suNoeul.github.io
+cd ~/Workspace/_atelier/homepage/site
 python3 -m http.server 8000
 ```
 
