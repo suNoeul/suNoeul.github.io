@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Not listed in search engines for now. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mix4DGS: A Mixed Representation for Long-Term Tracking and High-Fidelity Rendering of Dynamic Scenes</title>
+  <meta name="description" content="Mix4DGS is a mixed representation of anchored, residual, and static Gaussians that provides long-term 3D correspondence and high-fidelity rendering of dynamic scenes.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <h1><span class="name">Mix4DGS</span>: A Mixed Representation for Long-Term Tracking and High-Fidelity Rendering of Dynamic Scenes</h1>
+    <p class="authors">
+      <span><a href="../">Soonho Kim</a><sup>1</sup></span>
+      <span>Sangmin Kim<sup>1</sup></span>
+      <span>Hong-Chang Shin<sup>2</sup></span>
+      <span>Gwangsoon Lee<sup>2</sup></span>
+      <span>Jaesik Park<sup>1</sup></span>
+    </p>
+    <p class="affiliations"><sup>1</sup>Seoul National University <span class="sep"></span> <sup>2</sup>Electronics and Telecommunications Research Institute</p>
+    <p class="links">
+      <a class="btn is-soon" aria-disabled="true">Paper <small>soon</small></a>
+      <a class="btn is-soon" aria-disabled="true">arXiv <small>soon</small></a>
+      <a class="btn is-soon" aria-disabled="true">Video <small>soon</small></a>
+      <a class="btn is-soon" aria-disabled="true">Code <small>soon</small></a>
+    </p>
+  </div>
+</header>
+
+<section class="hero" id="overview">
+  <div class="wrap wide">
+    <div class="hero-frame">
+      <div class="tabpanel" id="hero-corgi2">
+        <video class="lazyvideo" muted loop playsinline preload="none" poster="assets/poster/hero_corgi2.jpg" data-src="assets/video/hero_corgi2.mp4" style="aspect-ratio: 2400 / 450"></video>
+      </div>
+      <div class="tabpanel" id="hero-basketball" hidden>
+        <video class="lazyvideo" muted loop playsinline preload="none" poster="assets/poster/hero_basketball.jpg" data-src="assets/video/hero_basketball.mp4" style="aspect-ratio: 1920 / 360"></video>
+      </div>
+    </div>
+    <ol class="hero-captions">
+      <li>Novel-view rendering</li>
+      <li>Long-term 3D correspondence</li>
+      <li>Group contributions</li>
+    </ol>
+    <div class="tabs" role="tablist" aria-label="Scene">
+      <button role="tab" aria-selected="true" data-panel="hero-corgi2">Corgi2 <small>SelfCap</small></button>
+      <button role="tab" aria-selected="false" data-panel="hero-basketball">Basketball <small>Panoptic</small></button>
+    </div>
+    <p class="lead">
+      Mix4DGS reconstructs a dynamic scene from multi-view videos as three complementary groups of Gaussians.
+      It renders novel views in detail and, at the same time, follows scene points over the whole sequence.
+      Trajectories are colored by frame.
+    </p>
+    <p class="lead legend">
+      The contribution map shows <span class="key key-a">anchored</span>, <span class="key key-r">residual</span>, and <span class="key key-s">static</span> Gaussians.
+    </p>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#correspondence">Correspondence</a>
+    <a href="#rendering">Rendering</a>
+    <a href="#applications">Applications</a>
+    <a href="#demo">Demo</a>
+    <a href="#bibtex">BibTeX</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="abstract">
+  <div class="wrap narrow">
+    <h2>Abstract</h2>
+    <p>
+      Dynamic scene reconstruction from multi-view videos faces a trade-off between consistent motion and detailed appearance.
+      Deformation-based methods maintain persistent Gaussians across frames but struggle with fine dynamic details.
+      In contrast, 4D primitive-based methods flexibly capture changing appearance, but their short-lived Gaussians fragment long-term correspondence.
+      However, tasks beyond view synthesis, such as object-level editing and label propagation, demand both long-term correspondence and detailed appearance.
+    </p>
+    <p>
+      We introduce Mix4DGS, a mixed representation of three complementary Gaussian groups initialized from a pre-optimized 4D primitive-based model.
+      Our key observation is that, although the individual Gaussian motions of this model are unreliable over long sequences, its Gaussian positions at times of high temporal opacity and its rendered depths provide reliable geometric cues at each frame.
+      We track anchor points selected from these positions across multiple views and verify each observation against the rendered depths.
+      Anchored Gaussians follow trajectories fitted to the resulting multi-view 3D tracks, residual Gaussians capture the remaining dynamic appearance, and static Gaussians represent time-invariant structure.
+      The 3D tracks supervise the motion of anchored Gaussians, and the photometric loss learns their appearance while preserving the fitted trajectories.
+    </p>
+    <p>
+      Experiments demonstrate that Mix4DGS substantially improves the accuracy of long-term 3D correspondence over the compared methods while consistently achieving higher rendering quality across three multi-view benchmarks.
+    </p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap center">
+    <h2>Method</h2>
+    <figure class="plain">
+      <img src="assets/img/pipeline.jpg" alt="Overview of the Mix4DGS pipeline" loading="lazy" width="1370" height="542">
+      <figcaption>
+        Pre-optimized constant-velocity Gaussians provide anchor points, and the tracking module turns them into multi-view 3D tracks.
+        <em>Anchored</em> Gaussians follow trajectories fitted to these tracks, <em>residual</em> Gaussians capture the remaining dynamic appearance,
+        and <em>static</em> Gaussians represent time-invariant structure. Joint optimization of all three groups yields both novel-view renderings and long-term 3D correspondence.
+      </figcaption>
+    </figure>
+
+    <h3>Inside the mixed representation</h3>
+    <p class="lead">The full rendering and each part of the representation, played in sync.</p>
+    <figure class="wall portrait"
+            data-src="assets/video/groups_spinach.mp4" data-poster="assets/poster/groups_spinach.jpg"
+            data-cols="3" data-rows="2" data-left="0" data-right="1" data-keys="|a|r|s||"
+            data-labels="Full rendering|Anchored|Residual|Static|3D correspondence|3D tracks"
+            data-choose="Show">
+    </figure>
+    <p class="note">Cook spinach, N3DV.</p>
+  </div>
+</section>
+
+<section id="correspondence">
+  <div class="wrap center">
+    <h2>Long-term 3D correspondence</h2>
+    <p class="lead">
+      Each trail is the recent 3D trajectory of one scene point, colored by time. A point that keeps its identity draws one continuous trail.
+      All methods are shown at the same camera and play in sync.
+    </p>
+    <div class="tabs" role="tablist" aria-label="Scene">
+      <button role="tab" aria-selected="true" data-panel="corr-basketball">Basketball <small>Panoptic</small></button>
+      <button role="tab" aria-selected="false" data-panel="corr-softball">Softball <small>Panoptic</small></button>
+      <button role="tab" aria-selected="false" data-panel="corr-corgi1">Corgi1 <small>SelfCap</small></button>
+      <button role="tab" aria-selected="false" data-panel="corr-bike2">Bike2 <small>SelfCap</small></button>
+    </div>
+    <div class="tabpanel" id="corr-basketball">
+      <figure class="wall" data-src="assets/video/corr_basketball.mp4" data-poster="assets/poster/corr_basketball.jpg"
+              data-cols="3" data-rows="2" data-ours="0" data-left="0" data-right="4"
+              data-labels="Mix4DGS (Ours)|4DGaussians|4DGS|TrackerSplat|Multi4D" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="corr-softball" hidden>
+      <figure class="wall" data-src="assets/video/corr_softball.mp4" data-poster="assets/poster/corr_softball.jpg"
+              data-cols="3" data-rows="2" data-ours="0" data-left="0" data-right="4"
+              data-labels="Mix4DGS (Ours)|4DGaussians|4DGS|TrackerSplat|Multi4D" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="corr-corgi1" hidden>
+      <figure class="wall" data-src="assets/video/corr_corgi1.mp4" data-poster="assets/poster/corr_corgi1.jpg"
+              data-cols="3" data-rows="2" data-ours="0" data-left="0" data-right="4"
+              data-labels="Mix4DGS (Ours)|4DGaussians|4DGS|TrackerSplat|Multi4D" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="corr-bike2" hidden>
+      <figure class="wall square" data-src="assets/video/corr_bike2.mp4" data-poster="assets/poster/corr_bike2.jpg"
+              data-cols="3" data-rows="2" data-ours="0" data-left="0" data-right="4"
+              data-labels="Mix4DGS (Ours)|4DGaussians|4DGS|TrackerSplat|Multi4D" data-choose="Compare with"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="rendering">
+  <div class="wrap center">
+    <h2>Rendering quality</h2>
+    <p class="lead">
+      Novel-view renderings at a held-out camera of each benchmark. Move the cursor across the video to compare Mix4DGS
+      with a baseline or with the ground truth. The SelfCap clips play at half speed.
+    </p>
+    <div class="tabs" role="tablist" aria-label="Scene">
+      <button role="tab" aria-selected="true" data-panel="render-basketball">Basketball <small>Panoptic</small></button>
+      <button role="tab" aria-selected="false" data-panel="render-softball">Softball <small>Panoptic</small></button>
+      <button role="tab" aria-selected="false" data-panel="render-cook_spinach">Cook Spinach <small>N3DV</small></button>
+      <button role="tab" aria-selected="false" data-panel="render-flame_salmon">Flame Salmon <small>N3DV</small></button>
+      <button role="tab" aria-selected="false" data-panel="render-dance1">Dance1 <small>SelfCap</small></button>
+      <button role="tab" aria-selected="false" data-panel="render-bike2">Bike2 <small>SelfCap</small></button>
+    </div>
+    <div class="tabpanel" id="render-basketball">
+      <figure class="compare" data-src="assets/video/render_basketball.mp4" data-poster="assets/poster/render_basketball.jpg"
+              data-cols="4" data-rows="2" data-left="0" data-right="6"
+              data-labels="Mix4DGS (Ours)|D3DGS|4DGaussians|TrackerSplat|4DGS|STG|Multi4D|Ground truth" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="render-softball" hidden>
+      <figure class="compare" data-src="assets/video/render_softball.mp4" data-poster="assets/poster/render_softball.jpg"
+              data-cols="4" data-rows="2" data-left="0" data-right="6"
+              data-labels="Mix4DGS (Ours)|D3DGS|4DGaussians|TrackerSplat|4DGS|STG|Multi4D|Ground truth" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="render-cook_spinach" hidden>
+      <figure class="compare fourthree" data-src="assets/video/render_cook_spinach.mp4" data-poster="assets/poster/render_cook_spinach.jpg"
+              data-cols="4" data-rows="2" data-left="0" data-right="6"
+              data-labels="Mix4DGS (Ours)|4DGaussians|Ex4DGS|4DGS|3D-4DGS|STG|Multi4D|Ground truth" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="render-flame_salmon" hidden>
+      <figure class="compare fourthree" data-src="assets/video/render_flame_salmon.mp4" data-poster="assets/poster/render_flame_salmon.jpg"
+              data-cols="4" data-rows="2" data-left="0" data-right="6"
+              data-labels="Mix4DGS (Ours)|4DGaussians|Ex4DGS|4DGS|3D-4DGS|STG|Multi4D|Ground truth" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="render-dance1" hidden>
+      <figure class="compare" data-src="assets/video/render_dance1.mp4" data-poster="assets/poster/render_dance1.jpg"
+              data-cols="4" data-rows="2" data-left="0" data-right="6" data-rate="0.5"
+              data-labels="Mix4DGS (Ours)|D3DGS|4DGaussians|4DGS|3D-4DGS|STG|Multi4D|Ground truth" data-choose="Compare with"></figure>
+    </div>
+    <div class="tabpanel" id="render-bike2" hidden>
+      <figure class="compare square" data-src="assets/video/render_bike2.mp4" data-poster="assets/poster/render_bike2.jpg"
+              data-cols="4" data-rows="2" data-left="0" data-right="6" data-rate="0.5"
+              data-labels="Mix4DGS (Ours)|D3DGS|4DGaussians|4DGS|3D-4DGS|STG|Multi4D|Ground truth" data-choose="Compare with"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="applications">
+  <div class="wrap center">
+    <h2>Applications</h2>
+    <p class="lead">Both applications use the final model without retraining.</p>
+
+    <h3>Object-level editing</h3>
+    <p>Anchored Gaussians that share long-term trajectories form objects that can be cloned, scaled, recolored, retimed, and labeled as a whole.</p>
+    <figure class="wall" data-src="assets/video/edit_corgi2.mp4" data-poster="assets/poster/edit_corgi2.jpg"
+            data-cols="3" data-rows="2" data-left="0" data-right="1"
+            data-labels="Input|Clone|Scale|Recolor|Retime|Label propagation" data-choose="Edit"></figure>
+    <p class="note">Corgi2, SelfCap.</p>
+
+    <h3>Mask-based and trajectory-based extraction</h3>
+    <p>Compared with mask-based extraction, trajectory-based extraction also keeps what moves with the object, even its shadow.</p>
+    <div class="tabs" role="tablist" aria-label="Object">
+      <button role="tab" aria-selected="true" data-panel="ext-dog">Dog</button>
+      <button role="tab" aria-selected="false" data-panel="ext-man">Person and ball</button>
+      <button role="tab" aria-selected="false" data-panel="ext-dog-blk">Dog, isolated</button>
+      <button role="tab" aria-selected="false" data-panel="ext-man-blk">Person and ball, isolated</button>
+    </div>
+    <div class="tabpanel" id="ext-dog">
+      <figure class="compare threetwo" data-src="assets/video/extract_dog.mp4" data-poster="assets/poster/extract_dog.jpg"
+              data-cols="2" data-rows="1" data-left="0" data-right="1" data-labels="Mask-based|Trajectory-based"></figure>
+    </div>
+    <div class="tabpanel" id="ext-man" hidden>
+      <figure class="compare threetwo" data-src="assets/video/extract_manball.mp4" data-poster="assets/poster/extract_manball.jpg"
+              data-cols="2" data-rows="1" data-left="0" data-right="1" data-labels="Mask-based|Trajectory-based"></figure>
+    </div>
+    <div class="tabpanel" id="ext-dog-blk" hidden>
+      <figure class="compare threetwo" data-src="assets/video/extract_dog_blk.mp4" data-poster="assets/poster/extract_dog_blk.jpg"
+              data-cols="2" data-rows="1" data-left="0" data-right="1" data-labels="Mask-based|Trajectory-based"></figure>
+    </div>
+    <div class="tabpanel" id="ext-man-blk" hidden>
+      <figure class="compare threetwo" data-src="assets/video/extract_man_blk.mp4" data-poster="assets/poster/extract_man_blk.jpg"
+              data-cols="2" data-rows="1" data-left="0" data-right="1" data-labels="Mask-based|Trajectory-based"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap center">
+    <h2>Interactive demo</h2>
+    <p class="lead">Rotate the scene, scrub through time, and switch the three groups on and off.</p>
+    <div class="placeholder">
+      <strong>To be added</strong>
+      <span>A 3D viewer of the Gaussian centers and the trajectories of anchored Gaussians. It loads only when the viewer is opened.</span>
+    </div>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap narrow">
+    <h2>BibTeX</h2>
+    <div class="bibtex">
+      <button type="button" class="copy" data-copy="#bib">Copy</button>
+<pre id="bib">@misc{kim2026mix4dgs,
+  title  = {Mix4DGS: A Mixed Representation for Long-Term Tracking and High-Fidelity Rendering of Dynamic Scenes},
+  author = {Kim, Soonho and Kim, Sangmin and Shin, Hong-Chang and Lee, Gwangsoon and Park, Jaesik},
+  year   = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p>Mix4DGS <span class="sep"></span> Seoul National University <span class="sep"></span> ETRI</p>
+    <p><a href="../">Soonho Kim</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
